@@ -1,0 +1,15 @@
+{% doc %}
+  Renders a configurable heading in Nordic sections.
+  @param {string} heading - Heading text
+  @param {string} tag - Heading level, h1 or h2
+  @param {string} [class] - Additional heading classes
+  @example
+  {% render 'nordic-heading', heading: section.settings.heading, tag: 'h2' %}
+{% enddoc %}
+{% if heading != blank %}
+  {% if tag == 'h1' %}
+    <h1 class="{{ class | escape }}">{{ heading | escape }}</h1>
+  {% else %}
+    <h2 class="{{ class | escape }}">{{ heading | escape }}</h2>
+  {% endif %}
+{% endif %}

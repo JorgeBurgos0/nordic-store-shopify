@@ -314,7 +314,7 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
               message = window.cartStrings.quantityError.replace('[quantity]', updatedValue);
             }
           }
-          this.updateLiveRegions(line, message);
+          this.updateLiveRegions(line, message, parsedState.item_count);
 
           const lineItem =
             document.getElementById(`CartItem-${line}`) || document.getElementById(`CartDrawer-Item-${line}`);
@@ -385,7 +385,7 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
     this.dispatchEvent(new CartErrorEvent({ error: message, code }));
   }
 
-  updateLiveRegions(line, message) {
+  updateLiveRegions(line, message, itemCount) {
     const lineItemError =
       document.getElementById(`Line-item-error-${line}`) || document.getElementById(`CartDrawer-LineItemError-${line}`);
     if (lineItemError) lineItemError.querySelector('.cart-item__error-text').textContent = message;
@@ -394,6 +394,10 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
 
     const cartStatus =
       document.getElementById('cart-live-region-text') || document.getElementById('CartDrawer-LiveRegionText');
+    if (!message && Number.isInteger(itemCount)) {
+      const countMessage = itemCount === 1 ? window.cartStrings.nordicCountOne : window.cartStrings.nordicCountOther;
+      cartStatus.textContent = countMessage.replace('[count]', itemCount);
+    }
     cartStatus.setAttribute('aria-hidden', false);
 
     setTimeout(() => {

@@ -278,7 +278,6 @@
       "announcement": "Announcement",
       "announcement_bar": "Announcement bar"
     },
-
     "header": {
       "announcement": "Announcement",
       "menu": "Menu",
@@ -319,7 +318,9 @@
       "login": {
         "title": "Have an account?",
         "paragraph_html": "<a href=\"{{ link }}\" class=\"link underlined-link\">Log in</a> to check out faster."
-      }
+      },
+      "nordic_count_one": "Cart updated: [count] item",
+      "nordic_count_other": "Cart updated: [count] items"
     },
     "footer": {
       "payment": "Payment methods"
