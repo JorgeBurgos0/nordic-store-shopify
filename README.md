@@ -67,14 +67,14 @@ Theme Check reports **0 errors and 27 warnings**, matching the original Dawn war
 
 | Preset | Performance | Accessibility | Best practices | SEO |
 | --- | ---: | ---: | ---: | ---: |
-| Mobile | 67 | 100 | 54 | 92 |
-| Desktop | 96 | 100 | 54 | 92 |
+| Mobile | 79 | 100 | 54 | 100 |
+| Desktop | 97 | 100 | 54 | 100 |
 
 See [validation details](docs/validation.md) for conditions, injected error testing and limitations. Scores from the local HTTP preview are not production measurements.
 
 ## Known limitations
 
-The store's meta description is missing. The product name “Table lamp” is intentional. The live-region text was verified in the DOM; speech output with a screen reader has not been tested.
+The product name “Table lamp” is intentional. The live-region text was verified in the DOM; speech output with a screen reader has not been tested.
 
 ## License
 

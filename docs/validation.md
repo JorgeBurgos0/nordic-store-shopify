@@ -20,14 +20,14 @@ The product name “Table lamp” is intentional. The product-template share lab
 
 ## Lighthouse
 
-Lighthouse 13.7.0, Chromium 151 headless, December 7, 2026. One run per preset on the CLI preview homepage, with Lighthouse default simulated throttling; the development server uses HTTP and injects development tooling. These values are lab observations, not production or field metrics.
+Lighthouse 13.7.0, Chromium 151 headless, December 7, 2026. One final run per preset after configuring the store meta description, with Lighthouse default simulated throttling; the development server uses HTTP and injects development tooling. These values are lab observations, not production or field metrics.
 
 | Preset | Performance | Accessibility | Best practices | SEO | FCP | LCP | TBT | CLS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Mobile (412 × 823, simulated mobile throttling) | 67 | 100 | 54 | 92 | 3.9 s | 4.0 s | 240 ms | 0 |
-| Desktop (Lighthouse desktop preset) | 96 | 100 | 54 | 92 | 0.9 s | 1.1 s | 0 ms | 0 |
+| Mobile (412 × 823, simulated mobile throttling) | 79 | 100 | 54 | 100 | 3.1 s | 4.2 s | 100 ms | 0 |
+| Desktop (Lighthouse desktop preset) | 97 | 100 | 54 | 100 | 0.9 s | 1.1 s | 0 ms | 0 |
 
-The mobile LCP element was the hero image. Shopify delivered it as AVIF (approximately 19.7 kB transferred); Lighthouse detected the high-priority hint, eager loading and initial-document discovery, and reported no image-delivery savings. The LCP score was 4.0 s under simulated throttling. These observations do not establish that changing the image would improve performance, so it was retained.
+The mobile LCP element was the hero image. Shopify delivered it as AVIF (approximately 19.7 kB transferred); Lighthouse detected the high-priority hint, eager loading and initial-document discovery, and reported no image-delivery savings. The final LCP measurement was 4.2 s under simulated throttling. These observations do not establish that changing the image would improve performance, so it was retained.
 
 The 54 best-practices score reflected four failed audits:
 
@@ -36,7 +36,7 @@ The 54 best-practices score reflected four failed audits:
 - **Browser console:** Shopify's account component reported a missing `customer-account-main-menu`; the preview also logged failed Storefront API requests, a blocked HTTP/CORS request for Shopify's `origin_trials` script, a missing `favicon.ico`, and a `shop.app` frame blocked by CSP. The favicon was not configured. These observations do not establish which conditions persist on a production HTTPS storefront.
 - **DevTools Issues:** cookie and frame CSP issues involved Shopify's `shop.app` resources under the localhost preview.
 
-No failed best-practices audit was traced to the Nordic hero or cart changes. SEO reported a missing home-page meta description, configured in Shopify's Online Store preferences; the store-level setting was not changed during these tests. Scores should be rechecked after the metadata is configured and against a representative HTTPS storefront.
+No failed best-practices audit was traced to the Nordic hero or cart changes. The initial SEO audit reported a missing home-page meta description. The store owner configured it in Shopify preferences; the final audit passed the meta-description check. Scores should also be checked against a representative HTTPS storefront.
 
 ## Automated checks and CI
 
