@@ -1,10 +1,19 @@
 # Nordic Store
 
+[![Theme Check](https://github.com/JorgeBurgos0/nordic-store-shopify/actions/workflows/theme-check.yml/badge.svg?branch=main)](https://github.com/JorgeBurgos0/nordic-store-shopify/actions/workflows/theme-check.yml)
+
 Nordic Store is a demonstration home-decor storefront built on Shopify's [Dawn 16.2.0](https://github.com/Shopify/dawn/tree/v16.2.0) theme. It is a portfolio project focused on Shopify theme development, maintainable Liquid and front-end quality. The storefront uses Spanish as its primary language.
 
 ## Screenshots
 
-Real screenshots are pending: the development preview was unavailable during the portfolio review. The [screenshots folder](docs/screenshots/) is ready for homepage, catalog, product, cart and mobile captures.
+Screenshots from the Shopify development preview:
+
+| Home | Collection |
+| --- | --- |
+| ![Homepage](docs/screenshots/home.jpg) | ![Collection](docs/screenshots/catalog.jpg) |
+| ![Product](docs/screenshots/product.jpg) | ![Cart drawer](docs/screenshots/cart.jpg) |
+
+[Mobile homepage](docs/screenshots/mobile.jpg)
 
 ## Technologies
 
@@ -52,16 +61,20 @@ npm run check -- --fail-level error
 node --test tests/cart-announcement.test.cjs
 ```
 
-GitHub Actions runs both commands on pushes and pull requests, using `npm ci` and Shopify CLI. Theme Check fails on errors and retains warnings in its output. The workflow does not deploy or require production credentials. It has not yet run on GitHub.
+GitHub Actions runs both commands on pushes and pull requests, using `npm ci` and Shopify CLI. Theme Check fails on errors and retains warnings in its output. The workflow does not deploy or require production credentials. The run on the published `main` branch passed.
 
-The latest recorded local Theme Check inspected 200 files and reported **0 errors and 27 warnings**, matching the original warning baseline. The Node test covers singular, plural, empty-cart and error announcement behavior with a simulated DOM. JavaScript syntax and a clean dependency installation were checked locally.
+Theme Check reports **0 errors and 27 warnings**, matching the original Dawn warning baseline. Browser checks in Chromium and Firefox covered desktop and mobile navigation and the Ajax cart. Lighthouse on the development preview produced the following single-run lab scores:
+
+| Preset | Performance | Accessibility | Best practices | SEO |
+| --- | ---: | ---: | ---: | ---: |
+| Mobile | 79 | 100 | 54 | 100 |
+| Desktop | 97 | 100 | 54 | 100 |
+
+See [validation details](docs/validation.md) for conditions, injected error testing and limitations. Scores from the local HTTP preview are not production measurements.
 
 ## Known limitations
 
-- Lighthouse has not been run; no performance, accessibility, best-practices or SEO scores are claimed.
-- Full navigation, quick add, cart mutations, subtotals, network-error handling and screen-reader behavior need testing against the running development store.
-- Desktop and mobile visual review, Chromium and Firefox checks, and real screenshots are pending.
-- English storefront content is outside the current scope.
+The product name “Table lamp” is intentional. The live-region text was verified in the DOM; speech output with a screen reader has not been tested.
 
 ## License
 

@@ -1,3 +1,3 @@
 # Store screenshots
 
-Add real screenshots of the development theme here after opening the storefront with permission. Suggested views: homepage, collection, product, cart and mobile homepage. Do not commit customer data or credentials.
+JPEG captures from the Shopify development preview on December 7, 2026: home, collection, product, cart drawer and mobile home. See [validation details](../validation.md) for test conditions and known limitations.
