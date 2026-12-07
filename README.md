@@ -31,7 +31,7 @@ La cuadrícula y la compra rápida reutilizan Dawn. En el carrito, una mejora so
 
 Los textos fijos del carrito usan los archivos de idioma del tema. Los campos editables se traducen por separado en Shopify con Translate & Adapt. Comprueba primero el contenido y las traducciones existentes en el tema de desarrollo; esta guía no los modifica automáticamente.
 
-Para el contenido editable de la tienda, usa inglés como original y español como traducción. Propuesta para el tema:
+El objetivo es español como idioma principal e inglés como secundario. Los valores editables locales están en español; agrega las traducciones inglesas con Translate & Adapt. Propuesta para el tema:
 
 | Campo | Inglés | Español |
 | --- | --- | --- |
@@ -45,6 +45,10 @@ Para el contenido editable de la tienda, usa inglés como original y español co
 | Productos recomendados | You may also like | También te puede gustar |
 | Boletín del pie de página | Subscribe to our emails | Suscríbete a nuestros correos |
 
-En Translate & Adapt revisa también los nombres y descripciones de los seis productos, la colección, los menús, los textos alternativos de imágenes y cualquier otro contenido creado en el administrador. Los productos del CSV están en español: modifica sus originales en el administrador si el idioma predeterminado de la tienda es inglés, y registra las traducciones al español. Mantén el nombre Nordic Store igual en ambos idiomas.
+En Translate & Adapt revisa también las descripciones de los seis productos, la colección, los menús, los textos alternativos de imágenes y cualquier otro contenido creado en el administrador. Propuesta para sus títulos: Jarrón de cerámica → Ceramic vase; Lámpara de mesa → Table lamp; Manta suave → Soft throw; Taza de cerámica → Ceramic mug; Cojín decorativo → Decorative cushion; Bandeja de madera → Wooden tray. Mantén Nordic Store igual en ambos idiomas. El CSV ya contiene originales en español y es solo una plantilla inicial: no lo importes de nuevo sobre productos existentes.
+
+Descripciones inglesas sugeridas, respectivamente: “A simple ceramic vase for flowers or dried branches.”; “A table lamp to create a cozy atmosphere.”; “A lightweight throw for relaxing moments.”; “A ceramic mug for enjoying a quiet break.”; “A soft-textured cushion to complement your space.”; “A wooden tray for organizing everyday objects.” Revisa el contenido real del administrador antes de aplicarlas.
+
+Antes de cambiar el idioma predeterminado en **Configuración > Idiomas**, comprueba y exporta las traducciones existentes al español: Shopify indica que al convertirlo en idioma predeterminado se eliminan sus traducciones y estas no se convierten automáticamente en contenido original. Confirma que los originales de productos, colecciones y tema estén en español. Después cambia el predeterminado a español, añade nuevamente inglés si desaparece, publícalo y asígnalo al mercado correspondiente. Finalmente registra y revisa las traducciones al inglés con Translate & Adapt. Consulta [la guía oficial de Shopify](https://help.shopify.com/en/manual/international/languages/manage-languages).
 
 Antes de sincronizar archivos con Shopify CLI, compara la configuración local con la del tema remoto y conserva cualquier cambio hecho en el editor. `shopify theme dev` puede reemplazar el tema de desarrollo con los archivos locales; no lo inicies sin reconciliar esos cambios. Revisa las traducciones guardadas después de cambiar el texto original, ya que Shopify puede marcarlas como desactualizadas.

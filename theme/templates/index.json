@@ -4,18 +4,18 @@
       "type": "nordic-hero",
       "settings": {
         "eyebrow": "Nordic Store",
-        "heading": "A home that feels calm",
-        "description": "<p>Simple, cozy pieces to enjoy every moment at home.</p>",
-        "button_label": "Explore the collection",
+        "heading": "Un hogar que se siente en calma",
+        "description": "<p>Objetos sencillos y acogedores para disfrutar cada momento en casa.</p>",
+        "button_label": "Explorar la colección",
         "button_link": "shopify://collections/nordic-hogar"
       }
     },
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "title": "Objects for your home",
+        "title": "Objetos para tu hogar",
         "heading_size": "h2",
-        "description": "<p>Everyday details, chosen to create welcoming spaces.</p>",
+        "description": "<p>Detalles cotidianos, elegidos para crear espacios acogedores.</p>",
         "show_description": false,
         "description_style": "body",
         "collection": "nordic-hogar",
