@@ -1,46 +1,68 @@
 # Nordic Store
 
-Tienda demostrativa de decoración para el hogar, basada en [Dawn 16.2.0](https://github.com/Shopify/dawn/tree/v16.2.0), tema oficial de Shopify. El tema está en `theme/` y conserva su licencia en `theme/LICENSE.md`.
+Nordic Store is a demonstration home-decor storefront built on Shopify's [Dawn 16.2.0](https://github.com/Shopify/dawn/tree/v16.2.0) theme. It is a portfolio project focused on Shopify theme development, maintainable Liquid and front-end quality. The storefront uses Spanish as its primary language.
 
-## Tecnologías y alcance
+## Screenshots
 
-- Shopify, Liquid, JSON, HTML, CSS y JavaScript; Shopify CLI y Theme Check.
-- Git y GitHub Actions para control de versiones y validación.
-- **Dawn:** navegación, catálogo, tarjetas de producto, filtros, compra rápida, formulario de producto y carrito Ajax.
-- **Nordic Store:** portada configurable en Liquid, snippet reutilizable para encabezados, ajustes de diseño y una mejora de accesibilidad en el anuncio de la cantidad de artículos.
+Real screenshots are pending: the development preview was unavailable during the portfolio review. The [screenshots folder](docs/screenshots/) is ready for homepage, catalog, product, cart and mobile captures.
 
-La sección de colección destacada reutiliza Dawn y muestra productos reales de la colección seleccionada. El español es el idioma principal del proyecto.
+## Technologies
 
-## Preparación y ejecución
+Shopify, Liquid, JavaScript, HTML5, CSS3, Shopify CLI, Theme Check, Git, GitHub Actions and Node.js. Shopify AI Toolkit for Codex assisted development and Liquid validation.
 
-Requisitos: Node.js 22.12 o superior, npm, Git y acceso a una tienda de desarrollo de Shopify.
+## Features and contributions
+
+Dawn provides the core product cards, navigation, collection filtering, quick add, product forms and Ajax cart. Nordic Store adds:
+
+- A responsive, configurable hero section and a reusable heading snippet.
+- A neutral visual palette and settings for home, collection and product templates.
+- Configuration of Dawn's featured collection to display store products.
+- An accessible cart quantity announcement integrated into Dawn's existing update flow.
+- A GitHub Actions workflow and a small automated test for cart announcements.
+
+The development store contains six home-decor products and the Nordic Hogar collection. The provided CSV is a starter template; do not reimport it over existing products.
+
+## Theme architecture
+
+- `theme/sections/` contains merchant-configurable sections, including `nordic-hero.liquid`.
+- `theme/snippets/` contains reusable Liquid components, including `nordic-heading.liquid`.
+- `theme/templates/` defines home, collection and product page composition.
+- `theme/assets/` holds CSS and JavaScript; `theme/locales/` holds interface translations.
+- `tests/` contains isolated Node.js tests; `.github/workflows/` contains CI configuration.
+
+## Ajax cart
+
+Dawn uses the [Shopify Ajax Cart API](https://shopify.dev/docs/api/ajax/reference/cart) to change cart lines and refresh rendered sections. The custom announcement uses the response's item count and Dawn's existing status region and event flow. It does not add a separate cart request or event listener.
+
+## Getting started
+
+Requirements: Node.js 22.12 or newer, npm, Git, and access to a Shopify development store.
 
 ```bash
 npm ci
-npm run dev -- --store nombre.myshopify.com
+npm run dev -- --store your-store.myshopify.com
 ```
 
-Completa la autenticación y abre `http://127.0.0.1:9292`. Shopify CLI puede sincronizar y reemplazar archivos del tema de desarrollo: antes de iniciarlo, compara y reconcilia los cambios realizados en el editor. No uses el tema activo para desarrollar.
+Authenticate with Shopify and open `http://127.0.0.1:9292`. Before starting the development server, reconcile local files with any changes made in the theme editor: Shopify CLI can synchronize the development theme. Select the collection and hero image in the theme editor. Never use the live theme for development.
 
-La tienda necesita los seis productos de hogar, imágenes y la colección **Nordic Hogar** seleccionada en el editor. `data/nordic-products.csv` es una plantilla inicial con precios ilustrativos: no lo importes nuevamente sobre productos existentes. La imagen de portada se selecciona en la sección «Nordic: portada».
-
-## Carrito y Ajax API
-
-Dawn usa la [Shopify Ajax Cart API](https://shopify.dev/docs/api/ajax/reference/cart) para actualizar líneas y recibe secciones renderizadas para refrescar la interfaz. Nordic Store reutiliza ese flujo y anuncia la cantidad de artículos mediante la región de estado existente. No agrega peticiones ni listeners al carrito.
-
-## Validación e integración continua
+## Quality and CI
 
 ```bash
 npm run check -- --fail-level error
 node --test tests/cart-announcement.test.cjs
 ```
 
-El workflow `.github/workflows/theme-check.yml` instala las dependencias con `npm ci` y ejecuta ambos comandos en cada push y pull request. No despliega el tema ni utiliza credenciales. Theme Check falla ante errores; las advertencias se muestran en el registro sin deshabilitar reglas.
+GitHub Actions runs both commands on pushes and pull requests, using `npm ci` and Shopify CLI. Theme Check fails on errors and retains warnings in its output. The workflow does not deploy or require production credentials. It has not yet run on GitHub.
 
-Resultados locales de la fase 3: Theme Check inspeccionó 200 archivos y reportó **0 errores y 27 advertencias**, igual que la línea base del tema. La prueba de Node verifica mensajes de cantidad y el tratamiento de un error en la región accesible usando un DOM simulado. Se comprobó la sintaxis de los scripts de carrito y formulario. Se revisó en código que la portada y las tarjetas usen imágenes con tamaños responsivos.
+The latest recorded local Theme Check inspected 200 files and reported **0 errors and 27 warnings**, matching the original warning baseline. The Node test covers singular, plural, empty-cart and error announcement behavior with a simulated DOM. JavaScript syntax and a clean dependency installation were checked locally.
 
-## Limitaciones y pruebas pendientes
+## Known limitations
 
-El workflow todavía no se ha ejecutado en GitHub. La vista previa no estaba disponible en localhost durante la validación y la URL remota redirigió, por lo que no se verificaron en un navegador real la navegación, compra rápida, carrito Ajax, subtotales, eliminación, errores de red ni el anuncio con lector de pantalla. También quedan pendientes Lighthouse y la revisión visual en escritorio y móvil con Chromium y Firefox. No se han medido puntuaciones de rendimiento, accesibilidad, buenas prácticas ni SEO.
+- Lighthouse has not been run; no performance, accessibility, best-practices or SEO scores are claimed.
+- Full navigation, quick add, cart mutations, subtotals, network-error handling and screen-reader behavior need testing against the running development store.
+- Desktop and mobile visual review, Chromium and Firefox checks, and real screenshots are pending.
+- English storefront content is outside the current scope.
 
-Para completar la revisión, abre el tema de desarrollo y prueba: inicio → colección → producto; compra rápida y añadir al carrito; cambiar cantidades y verificar subtotales; eliminar productos; revisar el anuncio accesible y simular un error de red. Repite las comprobaciones visuales en escritorio y móvil y ejecuta Lighthouse en una sesión con acceso a la tienda.
+## License
+
+The underlying Dawn theme retains its original [Shopify license and attribution](theme/LICENSE.md). The upstream [Dawn README](theme/README.md) is preserved.
