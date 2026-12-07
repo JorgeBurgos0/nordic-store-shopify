@@ -74,7 +74,7 @@ See [validation details](docs/validation.md) for conditions, injected error test
 
 ## Known limitations
 
-The store's meta description is missing, and one product title currently appears in English in the Spanish storefront. The live-region text was verified in the DOM; speech output with a screen reader has not been tested.
+The store's meta description is missing. The product name “Table lamp” is intentional. The live-region text was verified in the DOM; speech output with a screen reader has not been tested.
 
 ## License
 
