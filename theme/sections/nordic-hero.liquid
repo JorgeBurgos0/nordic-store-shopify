@@ -26,15 +26,15 @@
 
 {% schema %}
 {
-  "name": "Nordic: portada",
+  "name": "t:sections.nordic_hero.name",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Imagen" },
-    { "type": "text", "id": "eyebrow", "label": "Texto superior", "default": "NORDIC STORE" },
-    { "type": "text", "id": "heading", "label": "Título", "default": "Un hogar que se siente en calma" },
-    { "type": "richtext", "id": "description", "label": "Descripción", "default": "<p>Objetos sencillos y acogedores para disfrutar cada momento en casa.</p>" },
-    { "type": "text", "id": "button_label", "label": "Texto del botón", "default": "Explorar la colección" },
-    { "type": "url", "id": "button_link", "label": "Enlace del botón" }
+    { "type": "image_picker", "id": "image", "label": "t:sections.nordic_hero.image" },
+    { "type": "text", "id": "eyebrow", "label": "t:sections.nordic_hero.eyebrow", "default": "Nordic Store" },
+    { "type": "text", "id": "heading", "label": "t:sections.nordic_hero.heading", "default": "A home that feels calm" },
+    { "type": "richtext", "id": "description", "label": "t:sections.nordic_hero.description", "default": "<p>Simple, cozy pieces to enjoy every moment at home.</p>" },
+    { "type": "text", "id": "button_label", "label": "t:sections.nordic_hero.button_label", "default": "Explore the collection" },
+    { "type": "url", "id": "button_link", "label": "t:sections.nordic_hero.button_link" }
   ],
-  "presets": [{ "name": "Nordic: portada" }]
+  "presets": [{ "name": "t:sections.nordic_hero.name" }]
 }
 {% endschema %}

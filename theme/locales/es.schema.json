@@ -375,6 +375,15 @@
     }
   },
   "sections": {
+    "nordic_hero": {
+      "name": "Nordic: portada",
+      "image": "Imagen",
+      "eyebrow": "Texto superior",
+      "heading": "Título",
+      "description": "Descripción",
+      "button_label": "Texto del botón",
+      "button_link": "Enlace del botón"
+    },
     "all": {
       "padding": {
         "section_padding_heading": "Relleno",

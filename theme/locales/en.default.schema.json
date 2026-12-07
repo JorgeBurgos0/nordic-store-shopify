@@ -375,6 +375,15 @@
     }
   },
   "sections": {
+    "nordic_hero": {
+      "name": "Nordic: hero",
+      "image": "Image",
+      "eyebrow": "Eyebrow",
+      "heading": "Heading",
+      "description": "Description",
+      "button_label": "Button label",
+      "button_link": "Button link"
+    },
     "all": {
       "animation": {
         "content": "Animations",

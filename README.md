@@ -26,3 +26,25 @@ La portada usa la sección editable «Nordic: portada» y la sección de colecci
 4. En el editor del tema de desarrollo, verifica el enlace de la portada y selecciona la colección si Shopify no resolvió el identificador. No publiques el tema.
 
 La cuadrícula y la compra rápida reutilizan Dawn. En el carrito, una mejora sobre su actualización Ajax anuncia la cantidad de artículos después de cambiar una línea, sin añadir otro controlador de eventos.
+
+### Idiomas
+
+Los textos fijos del carrito usan los archivos de idioma del tema. Los campos editables se traducen por separado en Shopify con Translate & Adapt. Comprueba primero el contenido y las traducciones existentes en el tema de desarrollo; esta guía no los modifica automáticamente.
+
+Para el contenido editable de la tienda, usa inglés como original y español como traducción. Propuesta para el tema:
+
+| Campo | Inglés | Español |
+| --- | --- | --- |
+| Marca | Nordic Store | Nordic Store |
+| Anuncio | Simple things for a cozy home | Objetos sencillos para un hogar acogedor |
+| Título de portada | A home that feels calm | Un hogar que se siente en calma |
+| Descripción de portada | Simple, cozy pieces to enjoy every moment at home. | Objetos sencillos y acogedores para disfrutar cada momento en casa. |
+| Botón de portada | Explore the collection | Explorar la colección |
+| Título de colección destacada | Objects for your home | Objetos para tu hogar |
+| Descripción de colección destacada | Everyday details, chosen to create welcoming spaces. | Detalles cotidianos, elegidos para crear espacios acogedores. |
+| Productos recomendados | You may also like | También te puede gustar |
+| Boletín del pie de página | Subscribe to our emails | Suscríbete a nuestros correos |
+
+En Translate & Adapt revisa también los nombres y descripciones de los seis productos, la colección, los menús, los textos alternativos de imágenes y cualquier otro contenido creado en el administrador. Los productos del CSV están en español: modifica sus originales en el administrador si el idioma predeterminado de la tienda es inglés, y registra las traducciones al español. Mantén el nombre Nordic Store igual en ambos idiomas.
+
+Antes de sincronizar archivos con Shopify CLI, compara la configuración local con la del tema remoto y conserva cualquier cambio hecho en el editor. `shopify theme dev` puede reemplazar el tema de desarrollo con los archivos locales; no lo inicies sin reconciliar esos cambios. Revisa las traducciones guardadas después de cambiar el texto original, ya que Shopify puede marcarlas como desactualizadas.
