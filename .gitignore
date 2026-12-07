@@ -1,0 +1,8 @@
+node_modules/
+.shopify/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
